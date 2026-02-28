@@ -1,0 +1,35 @@
+**************  Task 1 - Start Kafka
+docker-compose up -d
+docker ps
+
+************** Task 2 - Topics 
+# Créer le topic
+docker exec -it kafka-lab-kafka-1 kafka-topics --create --bootstrap-server localhost:9092 --topic transactions --partitions 3 --replication-factor 1
+
+# Inspecter le topic
+docker exec -it kafka-lab-kafka-1 kafka-topics --describe --bootstrap-server localhost:9092 --topic transactions
+
+# Lister tous les topics
+docker exec -it kafka-lab-kafka-1 kafka-topics --list --bootstrap-server localhost:9092
+
+
+************** Task 3 - Producer
+# Démarrer le producer 
+docker exec -it kafka-lab-kafka-1 kafka-console-producer --bootstrap-server localhost:9092 --topic transactions
+
+************** Task 4 - Consumer
+# Lire les nouveaux messages
+docker exec -it kafka-lab-kafka-1 kafka-console-consumer --bootstrap-server localhost:9092 --topic transactions
+
+# Relire tous les messages depuis le début
+docker exec -it kafka-lab-kafka-1 kafka-console-consumer --bootstrap-server localhost:9092 --topic transactions --from-beginning
+
+
+************** Task 5 - Offsets 
+# Voir les offsets du groupe
+docker exec -it kafka-lab-kafka-1 kafka-consumer-groups --bootstrap-server localhost:9092 --describe --group my-group
+
+
+************** Task 6 - Consumer Groups
+# Terminal A, B et C 
+docker exec -it kafka-lab-kafka-1 kafka-console-consumer --bootstrap-server localhost:9092 --topic transactions --group my-group
